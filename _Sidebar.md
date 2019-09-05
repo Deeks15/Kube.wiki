@@ -1,4 +1,4 @@
 # Intro
-[Intro](https://github.com/Deeks15/Kube/wiki)
+[Intro](What is Kubernetes)
 
 # Networking
