@@ -1,6 +1,7 @@
 
 ## Multi nodes cluster setup 
 
+
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/networking-overview.png)
 
 
@@ -17,15 +18,6 @@ Namespaces are helpful because you can have many network namespaces on the same 
 There’s a secret container that runs on every pod in Kubernetes. This container’s #1 job is to keep the namespace open in case all the other containers on the pod die. It’s called the pause container.
 
 So, each pod gets its own network namespace. Containers in the same pod are in the same network namespace. This is why you can talk between containers via localhost and why you need to watch out for port conflicts when you’ve got multiple containers in the same pod.
-
-
-
-
-
-
-
-
-
 
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/same-pod.gif)
 
@@ -54,19 +46,6 @@ If one of the devices does, the bridge will store this information and also forw
 
 In Kubernetes, this bridge is called cbr0. Every pod on a node is part of the bridge, and the bridge connects all pods on the same node together.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/pods-on-node.gif)
 
 ## Pod to Pod communication on different nodes
@@ -82,15 +61,5 @@ For example, Kubernetes might give pods on node 1 addresses like 100.96.1.1, 100
 Then this table will store the fact that IP addresses that look like 100.96.1.xxx should go to node 1, and addresses like 100.96.2.xxx need to go to node 2.
 
 After we’ve figured out which node to send the request to, the process proceeds the roughly same as if the pods had been on the same node all along.
-
-
-
-
-
-
-
-
-
-
 
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/node-to-node.gif)
