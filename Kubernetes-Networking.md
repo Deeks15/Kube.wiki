@@ -49,4 +49,16 @@ In Kubernetes, this bridge is called cbr0. Every pod on a node is part of the br
 
 ## Pod to Pod communication on different nodes
 
+Well, when the network bridge asks all the connected devices (i.e. pods) if they have the right IP address, none of them will say yes.
+
+After that, the bridge falls back to the default gateway. This goes up to the cluster level and looks for the IP address.
+
+At the cluster level, there’s a table that maps IP address ranges to various nodes. Pods on those nodes will have been assigned IP addresses from those ranges.
+
+For example, Kubernetes might give pods on node 1 addresses like 100.96.1.1, 100.96.1.2, etc. And Kubernetes gives pods on node 2 addresses like 100.96.2.1, 100.96.2.2, and so on.
+
+Then this table will store the fact that IP addresses that look like 100.96.1.xxx should go to node 1, and addresses like 100.96.2.xxx need to go to node 2.
+
+After we’ve figured out which node to send the request to, the process proceeds the roughly same as if the pods had been on the same node all along.
+
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/node-to-node.gif)
