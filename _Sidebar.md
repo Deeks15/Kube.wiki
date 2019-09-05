@@ -1,6 +1,6 @@
 # Intro
 
-[What is Kubernetes](What is Kubernetes)
+[What is Kubernetes](https://github.com/Deeks15/Kube/wiki/What-is-Kubernetes)
 
 
 # Networking
