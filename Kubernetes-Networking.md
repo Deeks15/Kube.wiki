@@ -1,5 +1,6 @@
 
-## Multi node cluster setup 
+## Multi nodes cluster setup 
+
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/networking-overview.png)
 
 
@@ -21,6 +22,28 @@ So, each pod gets its own network namespace. Containers in the same pod are in t
 
 
 ## Pod to Pod communication on the same node
+
+Each pod on a node has 
+* Its own network namespace. 
+* Its own IP address.
+* And each pod thinks it has a totally normal ethernet device called eth0 to make network requests through. But Kubernetes is faking it – it’s just a virtual ethernet connection.
+* Each pod’s eth0 device is actually connected to a virtual ethernet device in the node.
+
+A virtual ethernet device is a tunnel that connects the pod’s network with the node. This connection has two sides – on the pod’s side, it’s named eth0, and on the node’s side, it’s named vethX.
+
+Why the X? There’s a vethX connection for every pod on the node. (So they’d be veth1, veth2, veth3, etc.)
+
+When a pod makes a request to the IP address of another node, it makes that request through its own eth0 interface. This tunnels to the node’s respective virtual vethX interface.
+
+But then how does the request get to the other pod?
+The node uses a network bridge.
+
+**What is a Network Bridge?**
+A network bridge connects two networks together. When a request hits the bridge, the bridge asks all the connected devices (i.e. pods) if they have the right IP address to handle the original request.
+
+If one of the devices does, the bridge will store this information and also forward data to the original back so that its network request is completed.
+
+In Kubernetes, this bridge is called cbr0. Every pod on a node is part of the bridge, and the bridge connects all pods on the same node together.
 
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/pods-on-node.gif)
 
