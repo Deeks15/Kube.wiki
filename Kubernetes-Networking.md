@@ -21,7 +21,6 @@ So, each pod gets its own network namespace. Containers in the same pod are in t
 
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/same-pod.gif)
 
-
 ## Pod to Pod communication on the same node
 
 Each pod on a node has 
