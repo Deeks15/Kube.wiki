@@ -7,3 +7,5 @@
 [Kubernetes networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
 
 [Kubernetes Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
+
+[Kubernetes Object Management]
