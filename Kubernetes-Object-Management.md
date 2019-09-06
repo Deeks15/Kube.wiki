@@ -36,5 +36,7 @@ Delete the objects defined in two configuration files:
 
 Update the objects defined in a configuration file by overwriting the live configuration:
 
-   kubectl replace -f nginx.yaml
+    kubectl replace -f nginx.yaml
+
+
 
