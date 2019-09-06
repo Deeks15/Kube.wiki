@@ -69,6 +69,8 @@ In Kubernetes, this bridge is called cbr0. Every pod on a node is part of the br
 
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/pods-on-node.gif)
 
+![](https://miro.medium.com/max/1375/1*kh6BRLkxDqerh6wYLVLdTA.gif)
+
 ## Pod to Pod communication on different nodes
 
 Well, when the network bridge asks all the connected devices (i.e. pods) if they have the right IP address, none of them will say yes.
@@ -84,6 +86,8 @@ Then this table will store the fact that IP addresses that look like 100.96.1.xx
 After we’ve figured out which node to send the request to, the process proceeds the roughly same as if the pods had been on the same node all along.
 
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/node-to-node.gif)
+
+![](https://miro.medium.com/max/2016/1*r27TvmTUKNvaLmahvTsLIQ.gif)
 
 ### Communication between pods and services
 
