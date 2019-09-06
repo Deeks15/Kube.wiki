@@ -9,3 +9,5 @@
 [Kubernetes Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
 [Kubernetes Object Management](https://github.com/Deeks15/Kube/wiki/Kubernetes-Object-Management)
+
+[Namespaces](https://github.com/Deeks15/Kube/wiki/Namespaces)
