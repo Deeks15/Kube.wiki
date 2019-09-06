@@ -41,4 +41,22 @@ Update the objects defined in a configuration file by overwriting the live confi
     kubectl replace -f nginx.yaml
 
 
+### Declarative object configuration
+
+When using declarative object configuration, a user operates on object configuration files stored locally, however the user does not define the operations to be taken on the files. Create, update, and delete operations are automatically detected per-object by kubectl. 
+
+This enables working on directories, where different operations might be needed for different objects.
+
+**Examples**
+
+Process all object configuration files in the **configs** directory, and create or patch the live objects. You can first **diff** to see what changes are going to be made, and then apply:
+
+    kubectl diff -f configs/
+    kubectl apply -f configs/
+
+Recursively process directories:
+
+    kubectl diff -R -f configs/
+    kubectl apply -R -f configs/
+
 
