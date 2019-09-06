@@ -22,7 +22,9 @@ Do the same thing using a different syntax:
 
 ### Imperative object configuration
 
-In imperative object configuration, the kubectl command specifies the operation (create, replace, etc.), optional flags and at least one file name. The file specified must contain a full definition of the object in YAML or JSON format
+In imperative object configuration, the kubectl command specifies the operation (create, replace, etc.), optional flags and at least one file name. 
+
+The file specified must contain a full definition of the object in YAML or JSON format
 
 **Examples**
 
