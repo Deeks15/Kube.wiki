@@ -62,3 +62,26 @@ Then this table will store the fact that IP addresses that look like 100.96.1.xx
 After we’ve figured out which node to send the request to, the process proceeds the roughly same as if the pods had been on the same node all along.
 
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/node-to-node.gif)
+
+### Communication between pods and services
+
+In Kubernetes, a service lets you map a single IP address to a set of pods. You make requests to one endpoint (domain name/IP address) and the service proxies requests to a pod in that service.
+
+This happens via kube-proxy a small process that Kubernetes runs inside every node.
+
+This process maps virtual IP addresses to a group of actual pod IP addresses.
+
+Once kube-proxy has mapped the service virtual IP to an actual pod IP, the request proceeds as in the above sections.
+
+
+### How does DNS work?
+
+Kubernetes clusters have a service responsible for DNS resolution.
+
+Every service in a cluster is assigned a domain name like my-service.my-namespace.svc.cluster.local.
+
+Pods are automatically given a DNS name, and can also specify their own using the hostname and subdomain properties in their YAML config.
+
+So when a request is made to a service via its domain name, the DNS service resolves it to the IP address of the service.
+
+Then kube-proxy converts that service's IP address into a pod IP address. After that, based on whether the pods are on the same node or on different nodes, the request follows one of the paths explained above.
