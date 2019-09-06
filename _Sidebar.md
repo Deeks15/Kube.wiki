@@ -8,4 +8,4 @@
 
 [Kubernetes Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
-[Kubernetes Object Management]
+[Kubernetes Object Management](https://github.com/Deeks15/Kube/wiki/Kubernetes-Object-Management)
