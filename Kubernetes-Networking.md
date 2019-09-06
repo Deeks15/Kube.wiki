@@ -3,16 +3,24 @@
 
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/networking-overview.png)
 
-_**How does the networking happens in this setup ?**_
+## How does the networking happens in this setup ?
+
+
+**What is a network namespace?**
+
+It’s a collection of network interfaces (connections between two pieces of equipment on a network) and routing tables (instructions for where to send network packets).
+
+Namespaces are helpful because you can have many network namespaces on the same virtual machine without collisions or interference.
 
 **Root network namespace**
+
 On every Kubernetes node, which is a linux machine in this case, there’s a root network namespace (root as in base, not the superuser) — root netns.
 
 The main network interface eth0is in this root netns.
 
 ![](https://miro.medium.com/max/3200/1*h9gyGWgVah4-Rt3SyUBN6w.png)
 
-**Pod network namespace **
+**Pod network namespace**
 
 Each pod has its own netns, with a virtual ethernet pair connecting it to the root netns. This is basically a pipe-pair with one end in root netns, and other in the pod netns.
 
@@ -21,15 +29,12 @@ We name the pod-end eth0, so the pod doesn’t know about the underlying host an
 You may list all these interfaces on your node using ifconfig or ip a commands.
 
 ![](https://miro.medium.com/max/3200/1*4Dr6i0cIhQ3YtN7Y3v15Ng.png)
+
 ## Communication between containers in the same pod
 
 This happens via localhost and port numbers. Just like when you’re running multiple servers on your own laptop.
 This is possible because containers in the same pod are in the same network namespace – they share networking resources.
 
-### What is a network namespace?
-It’s a collection of network interfaces (connections between two pieces of equipment on a network) and routing tables (instructions for where to send network packets).
-
-Namespaces are helpful because you can have many network namespaces on the same virtual machine without collisions or interference.
 
 There’s a secret container that runs on every pod in Kubernetes. This container’s #1 job is to keep the namespace open in case all the other containers on the pod die. It’s called the pause container.
 
@@ -55,6 +60,7 @@ But then how does the request get to the other pod?
 The node uses a network bridge.
 
 **What is a Network Bridge?**
+
 A network bridge connects two networks together. When a request hits the bridge, the bridge asks all the connected devices (i.e. pods) if they have the right IP address to handle the original request.
 
 If one of the devices does, the bridge will store this information and also forward data to the original back so that its network request is completed.
