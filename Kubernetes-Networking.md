@@ -1,9 +1,15 @@
 
 ## Multi nodes cluster setup 
 
-
 ![](https://matthewpalmer.net/kubernetes-app-developer/articles/networking-overview.png)
 
+_**How does the networking happens in this setup ?**_
+
+On every Kubernetes node, which is a linux machine in this case, there’s a root network namespace (root as in base, not the superuser) — root netns.
+
+The main network interface eth0is in this root netns.
+
+![](https://miro.medium.com/max/3200/1*h9gyGWgVah4-Rt3SyUBN6w.png)
 
 ## Communication between containers in the same pod
 
