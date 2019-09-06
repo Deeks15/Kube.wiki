@@ -5,12 +5,22 @@
 
 _**How does the networking happens in this setup ?**_
 
+**Root network namespace**
 On every Kubernetes node, which is a linux machine in this case, there’s a root network namespace (root as in base, not the superuser) — root netns.
 
 The main network interface eth0is in this root netns.
 
 ![](https://miro.medium.com/max/3200/1*h9gyGWgVah4-Rt3SyUBN6w.png)
 
+**Pod network namespace **
+
+Each pod has its own netns, with a virtual ethernet pair connecting it to the root netns. This is basically a pipe-pair with one end in root netns, and other in the pod netns.
+
+We name the pod-end eth0, so the pod doesn’t know about the underlying host and thinks that it has its own root network setup. The other end is named something like vethxxx.
+
+You may list all these interfaces on your node using ifconfig or ip a commands.
+
+![](https://miro.medium.com/max/3200/1*4Dr6i0cIhQ3YtN7Y3v15Ng.png)
 ## Communication between containers in the same pod
 
 This happens via localhost and port numbers. Just like when you’re running multiple servers on your own laptop.
