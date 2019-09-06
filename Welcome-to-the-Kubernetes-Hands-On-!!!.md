@@ -1,6 +1,3 @@
-
-# Welcome to the Kubernetes Hands-On !!!
-
 # Concepts
 
 [What is kubernetes](https://github.com/Deeks15/Kube/wiki/What-is-Kubernetes)
