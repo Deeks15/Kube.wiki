@@ -6,8 +6,7 @@
 
 [Kubernetes networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
 
-[Namespaces](https://github.com/Deeks15/Kube/wiki/Namespaces)
+[Kubernetes Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
 
 [Kubernetes Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
-[Kubernetes Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
