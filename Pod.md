@@ -21,3 +21,14 @@ The “one-container-per-Pod” model is the most common Kubernetes use case; in
 * **Pods that run multiple containers that need to work together**.
 
 A Pod might encapsulate an application composed of multiple co-located containers that are tightly coupled and need to share resources. These co-located containers might form a single cohesive unit of service–one container serving files from a shared volume to the public, while a separate “sidecar” container refreshes or updates those files. The Pod wraps these containers and storage resources together as a single manageable entity. 
+
+![](https://d33wubrfki0l68.cloudfront.net/aecab1f649bc640ebef1f05581bfcc91a48038c4/728d6/images/docs/pod.svg)
+
+Pods provide two kinds of shared resources for their constituent containers: networking and storage
+
+* **Networking**
+Each Pod is assigned a unique IP address. Every container in a Pod shares the network namespace, including the IP address and network ports. Containers inside a Pod can communicate with one another using **localhost**. When containers in a Pod communicate with entities outside the Pod, they must coordinate how they use the shared network resources (such as ports).
+
+* **Storage**
+A Pod can specify a set of shared storage Volumes . All containers in the Pod can access the shared volumes, allowing those containers to share data. Volumes also allow persistent data in a Pod to survive in case one of the containers within needs to be restarted. 
+
