@@ -2,6 +2,8 @@
 
 [What is kubernetes](https://github.com/Deeks15/Kube/wiki/What-is-Kubernetes)
 
+[Installation](https://github.com/Deeks15/Kube/wiki/Installation)
+
 [Kubernetes architecture](https://github.com/Deeks15/Kube/wiki/Kubernetes-Architecture)
 
 [Kubernetes networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
