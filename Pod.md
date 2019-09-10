@@ -38,13 +38,6 @@ A Pod might encapsulate an application composed of multiple co-located container
 
 ![](https://github.com/Deeks15/Kube/blob/master/images/Pod1.png)
 
-Pods provide two kinds of shared resources for their constituent containers: networking and storage
-
-* **Networking**
-Each Pod is assigned a unique IP address. Every container in a Pod shares the network namespace, including the IP address and network ports. Containers inside a Pod can communicate with one another using **localhost**. When containers in a Pod communicate with entities outside the Pod, they must coordinate how they use the shared network resources (such as ports).
-
-* **Storage**
-A Pod can specify a set of shared storage Volumes . All containers in the Pod can access the shared volumes, allowing those containers to share data. Volumes also allow persistent data in a Pod to survive in case one of the containers within needs to be restarted. 
 
 _**Exercise**_
 ***
