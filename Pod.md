@@ -1,8 +1,7 @@
 A Pod is the basic execution unit of a Kubernetes application–the smallest and simplest unit in the Kubernetes object model that you create or deploy. 
 
-A Pod represents processes running on your Cluster.
+A Pod represents processes running on your Cluster, it encapsulates -
 
-A Pod encapsulates 
 * an application’s container (or, in some cases, multiple containers), 
 * storage resources, 
 * a unique network IP, and 
@@ -12,7 +11,7 @@ A Pod represents a unit of deployment: a single instance of an application in Ku
 
 **Docker** is the most common container runtime used in a Kubernetes Pod, but Pods support other container runtimes as well
 
-Pods in a Kubernetes cluster can be used in two main ways
+_**Pods in a Kubernetes cluster can be used in two main ways**_
 
 * **Pods that run a single container**. 
 
@@ -31,4 +30,10 @@ Each Pod is assigned a unique IP address. Every container in a Pod shares the ne
 
 * **Storage**
 A Pod can specify a set of shared storage Volumes . All containers in the Pod can access the shared volumes, allowing those containers to share data. Volumes also allow persistent data in a Pod to survive in case one of the containers within needs to be restarted. 
+
+### Pod phase
+
+A Pod’s status field is a PodStatus object, which has a phase field.
+
+
 
