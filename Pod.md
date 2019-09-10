@@ -36,7 +36,7 @@ _**Exercise**_
 
 A Pod might encapsulate an application composed of multiple co-located containers that are tightly coupled and need to share resources. These co-located containers might form a single cohesive unit of service–one container serving files from a shared volume to the public, while a separate “sidecar” container refreshes or updates those files. The Pod wraps these containers and storage resources together as a single manageable entity. 
 
-![](https://github.com/Deeks15/Kube/blob/master/images/Pod.png)
+![](https://github.com/Deeks15/Kube/blob/master/images/Pod1.png)
 
 Pods provide two kinds of shared resources for their constituent containers: networking and storage
 
