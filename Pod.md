@@ -1,4 +1,4 @@
-A Pod is the basic execution unit of a Kubernetes application–the smallest and simplest unit in the Kubernetes object model that you create or deploy. 
+A Pod represents a unit of deployment: a single instance of an application in Kubernetes, which might consist of either a single container or a small number of containers that are tightly coupled and that share resources.
 
 A Pod represents processes running on your Cluster, it encapsulates -
 
@@ -7,9 +7,10 @@ A Pod represents processes running on your Cluster, it encapsulates -
 * a unique network IP, and 
 * options that govern how the container(s) should run. 
 
-A Pod represents a unit of deployment: a single instance of an application in Kubernetes, which might consist of either a single container or a small number of containers that are tightly coupled and that share resources.
-
 **Docker** is the most common container runtime used in a Kubernetes Pod, but Pods support other container runtimes as well
+
+
+***
 
 _**Pods in a Kubernetes cluster can be used in two main ways**_
 
@@ -18,7 +19,7 @@ _**Pods in a Kubernetes cluster can be used in two main ways**_
 The “one-container-per-Pod” model is the most common Kubernetes use case; in this case, you can think of a Pod as a wrapper around a single container, and Kubernetes manages the Pods rather than the containers directly.
 
 _**Exercise**_
-***
+
 	apiVersion: v1
 	kind: Pod
 	metadata:
@@ -30,8 +31,6 @@ _**Exercise**_
 	  - name: myapp-container
 		image: busybox
 		command: ['sh', '-c', 'echo Hello Kubernetes! && sleep 3600']
-***
-
 
 * **Pods that run multiple containers that need to work together**.
 
