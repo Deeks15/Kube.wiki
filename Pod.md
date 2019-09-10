@@ -73,7 +73,7 @@ The kubelet can optionally perform and react to two kinds of probes on running C
 
 * **readinessProbe**: Indicates whether the Container is ready to service requests. If the readiness probe fails, the endpoints controller removes the Pod’s IP address from the endpoints of all Services that match the Pod. The default state of readiness before the initial delay is **Failure**. If a Container does not provide a readiness probe, the default state is **Success**.
 
-### When should you use liveness or readiness probes?
+**When should you use liveness or readiness probes?**
 
 * **livenessProbe**
 
