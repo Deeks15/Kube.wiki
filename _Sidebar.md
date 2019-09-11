@@ -16,3 +16,4 @@
 
 [Pod](https://github.com/Deeks15/Kube/wiki/Pod)
 
+# Case Study
