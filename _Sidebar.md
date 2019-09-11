@@ -12,5 +12,7 @@
 
 [Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
+***
+
 [Pod](https://github.com/Deeks15/Kube/wiki/Pod)
 
