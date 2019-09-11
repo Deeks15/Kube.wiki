@@ -128,6 +128,8 @@ View detailed information about the Pod history:
 
 `kubectl describe pod memory-demo-2 --namespace=mem-example`
 
+The output shows that the Container is killed, restarted, killed again, restarted again, and so on:
+
 
 `kubectl describe nodes`
 
