@@ -4,13 +4,13 @@
 
 [Installation](https://github.com/Deeks15/Kube/wiki/Installation)
 
-[Kubernetes architecture](https://github.com/Deeks15/Kube/wiki/Kubernetes-Architecture)
+[Architecture](https://github.com/Deeks15/Kube/wiki/Kubernetes-Architecture)
 
-[Kubernetes networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
+[Networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
 
-[Kubernetes Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
+[Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
 
-[Kubernetes Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
+[Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
 [Pod](https://github.com/Deeks15/Kube/wiki/Pod)
 
