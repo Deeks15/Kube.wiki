@@ -25,3 +25,18 @@ Create and run a particular image, possibly replicated.
 
 	# Start a pod of busybox and keep it in the foreground, don't restart it if it exits.
 	kubectl run -i -t busybox --image=busybox --restart=Never
+
+
+### Using yaml file
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	   name: nginx
+	spec:
+	   containers:
+	   - name: nginx
+		  image: nginx
+		  ports:
+	          containerPort: 7500
+	   imagePullPolicy: Always
