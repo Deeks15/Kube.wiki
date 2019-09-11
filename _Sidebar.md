@@ -1,4 +1,4 @@
-# Workshop
+# Concepts
 
 [What is kubernetes](https://github.com/Deeks15/Kube/wiki/What-is-Kubernetes)
 
@@ -13,6 +13,7 @@
 [Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
 ***
+# Workshop
 
 [Pod](https://github.com/Deeks15/Kube/wiki/Pod)
 
