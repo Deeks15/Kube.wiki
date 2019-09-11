@@ -11,6 +11,9 @@ A Pod represents processes running on your Cluster, it encapsulates -
 
 ![](https://d33wubrfki0l68.cloudfront.net/fe03f68d8ede9815184852ca2a4fd30325e5d15a/98064/docs/tutorials/kubernetes-basics/public/images/module_03_pods.svg)
 
+
+***
+
 ***
 
 _**Pods in a Kubernetes cluster can be used in two main ways**_
@@ -57,4 +60,4 @@ Indicates whether the Container is running. If the liveness probe fails, the kub
 * **HTTPGetAction**: Performs an HTTP Get request against the Container’s IP address on a specified port and path. The diagnostic is considered successful if the response has a status code greater than or equal to 200 and less than 400.
 
 
-[Pod Hands-On](https://github.com/Deeks15/Kube/wiki/POD--Hands-On)
+# [Pod Hands-On](https://github.com/Deeks15/Kube/wiki/POD--Hands-On)
