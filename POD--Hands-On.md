@@ -31,14 +31,58 @@ Create and run a particular image, possibly replicated.
 
 ## Declarative style
 
-	apiVersion: v1
-	kind: Pod
-	metadata:
-	   name: nginx
-	spec:
-	   containers:
-	   - name: nginx
-		  image: nginx
-		  ports:
-	          containerPort: 7500
-	   imagePullPolicy: Always
+**nginx.yaml**
+
+    apiVersion: v1
+    kind: Pod
+    metadata:
+        name: nginx
+    spec:
+        containers:
+        - name: nginx
+          image: nginx
+          ports:
+              containerPort: 8080
+    imagePullPolicy: Always
+
+
+`kubectl create –f nginx.yml`
+
+### Specify a memory request and a memory limit
+
+    apiVersion: v1
+    kind: Pod
+    metadata:
+        name: memory-demo
+        namespace: mem-example
+    spec:
+        containers:
+        - name: memory-demo-ctr
+          image: polinux/stress
+          resources:
+              limits:
+                  memory: "200Mi"
+              requests:
+                  memory: "100Mi"
+          command: ["stress"]
+          args: ["--vm", "1", "--vm-bytes", "150M", "--vm-hang", "1"]
+
+Create the Pod:
+
+`kubectl apply -f https://k8s.io/examples/pods/resource/memory-request-limit.yaml --namespace=mem-example`
+
+Verify that the Pod Container is running:
+
+`kubectl get pod memory-demo --namespace=mem-example`
+
+View detailed information about the Pod:
+
+`kubectl get pod memory-demo --output=yaml --namespace=mem-example`
+
+kubectl top to fetch the metrics for the pod:
+
+`kubectl top pod memory-demo --namespace=mem-example`
+
+Delete your Pod:
+
+`kubectl delete pod memory-demo --namespace=mem-example`
