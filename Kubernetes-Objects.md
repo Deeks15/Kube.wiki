@@ -9,6 +9,9 @@ Specifically, they can describe:
 
 A Kubernetes object is a “record of intent”–once you create the object, the Kubernetes system will constantly work to ensure that object exists. By creating an object, you’re effectively telling the Kubernetes system what you want your cluster’s workload to look like; this is your cluster’s desired state.
 
+**The following are some of the Kubernetes Objects:**
+
+![](https://github.com/Deeks15/Kube/blob/master/images/Objects.jpg)
 
 ### Object Spec and Status
 
