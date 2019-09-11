@@ -35,7 +35,7 @@ A Pod’s status field is a PodStatus object, which has a phase field.
 ![](https://github.com/Deeks15/Kube/blob/master/images/PodPhases.png)
 
 
-### Container probes
+### [Container probes](https://video.twimg.com/tweet_video/DhsBnTVUcAAbjDM.mp4)
 
 [Probe Animation](https://video.twimg.com/tweet_video/DhsBnTVUcAAbjDM.mp4)
 
