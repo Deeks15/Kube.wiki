@@ -11,7 +11,7 @@ Create and run a particular image, possibly replicated.
 	# Start a single instance of nginx.
 	kubectl run nginx --image=nginx
 
-	# Start a single instance of nginx and let the container expose port 5701 .
+	# Start a single instance of nginx and let the container expose port 8080.
 	kkubectl run nginx --image=nginx --port=8080
 
 	# Start a replicated instance of nginx.
