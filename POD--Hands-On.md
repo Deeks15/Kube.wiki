@@ -79,7 +79,7 @@ View detailed information about the Pod:
 
 `kubectl get pod memory-demo --output=yaml --namespace=mem-example`
 
-kubectl top to fetch the metrics for the pod:
+kubectl top to fetch the metrics for the pod: (first enable addons wth  `minikube addons enable metrics-server`)
 
 `kubectl top pod memory-demo --namespace=mem-example`
 
