@@ -1,4 +1,4 @@
-# Concepts
+# Workshop
 
 [What is kubernetes](https://github.com/Deeks15/Kube/wiki/What-is-Kubernetes)
 
