@@ -12,7 +12,6 @@
 
 [Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
-***
 # Workshop
 
 [Pod](https://github.com/Deeks15/Kube/wiki/Pod)
