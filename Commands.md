@@ -152,3 +152,45 @@
 	-o=name					Print only the resource name and nothing else
 	-o=wide					Output in the plain-text format with any additional information, and for pods, the node name is included
 	-o=yaml					Output a YAML formatted API object
+
+
+## kubectl [flags]
+
+	--alsologtostderr							log to standard error as well as files
+	--application-metrics-count-limit int   	Max number of application metrics to store (per container) Default: 100
+	--cache-dir string     						Default HTTP cache directory Default: "/home/tengqm/.kube/http-cache"
+	--certificate-authority string				Path to a cert file for the certificate authority
+	--client-certificate string					Path to a client certificate file for TLS
+	--client-key string							Path to a client key file for TLS
+	--cluster string							The name of the kubeconfig cluster to use
+	--containerd string     					containerd endpoint Default: "unix:///var/run/containerd.sock"
+	--context string							The name of the kubeconfig context to use
+	--default-not-ready-toleration-seconds int  Indicates the tolerationSeconds of the toleration for notReady:NoExecute that is added by default to every pod that does not already have such a toleration.    Default: 300
+	--default-unreachable-toleration-seconds int    Indicates the tolerationSeconds of the toleration for unreachable:NoExecute that is added by default to every pod that does not already have such a toleration.  Default: 300
+	--docker string     						docker endpoint Default: "unix:///var/run/docker.sock"
+	--docker-env-metadata-whitelist string		a comma-separated list of environment variable keys that needs to be collected for docker containers
+	--docker-only								Only report docker containers in addition to root stats
+	--docker-tls								use TLS to connect to docker
+	--docker-tls-ca string     					path to trusted CA Default: "ca.pem"
+	--docker-tls-cert string     				path to client certificate Default: "cert.pem"
+	--docker-tls-key string     				path to private key Default: "key.pem"
+	--kubeconfig string							Path to the kubeconfig file to use for CLI requests.
+	--log-backtrace-at traceLocation     		when logging hits line file:N, emit a stack trace Default: :0
+	--log-dir string							If non-empty, write log files in this directory
+	--log-file string							If non-empty, use this log file
+	--log-flush-frequency duration     			Maximum number of seconds between log flushes Default: 5s
+	--logtostderr     							log to standard error instead of files Default: true
+	-n, --namespace string						If present, the namespace scope for this CLI request
+	--password string							Password for basic authentication to the API server
+	--profile string     						Name of profile to capture. One of (none|cpu|heap|goroutine|threadcreate|block|mutex) Default: "none"
+	--profile-output string     				Name of the file to write the profile to Default: "profile.pprof"
+	--request-timeout string     				The length of time to wait before giving up on a single server request. Non-zero values should contain a corresponding time unit (e.g. 1s, 2m, 3h). A value of zero means don't timeout requests. Default: "0"
+	-s, --server string							The address and port of the Kubernetes API server
+	--skip-headers								If true, avoid header prefixes in the log messages
+	--stderrthreshold severity    				logs at or above this threshold go to stderr  Default: 2
+	--storage-driver-buffer-duration duration   Writes in the storage driver will be buffered for this duration, and committed to the non memory backends as a single transaction   Default: 1m0s
+	--user string								The name of the kubeconfig user to use
+	--username string							Username for basic authentication to the API server
+	-v, --v Level								number for the log level verbosity
+	--version version[=true]					Print version information and quit
+
