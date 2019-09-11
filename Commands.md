@@ -83,3 +83,75 @@
 
 	# List Events sorted by timestamp
 	kubectl get events --sort-by=.metadata.creationTimestamp
+
+## Creating Objects
+	kubectl apply -f ./my-manifest.yaml           # create resource(s)
+	kubectl apply -f ./my1.yaml -f ./my2.yaml     # create from multiple files
+	kubectl apply -f ./dir                        # create resource(s) in all manifest files in dir
+	kubectl apply -f https://git.io/vPieo         # create resource(s) from url
+	kubectl create deployment nginx --image=nginx  # start a single instance of nginx
+	kubectl explain pods,svc                       # get the documentation for pod and svc manifests
+
+	# Create multiple YAML objects from stdin
+	cat <<EOF | kubectl apply -f -
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: busybox-sleep
+	spec:
+	  containers:
+	  - name: busybox
+		image: busybox
+		args:
+		- sleep
+		- "1000000"
+	---
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: busybox-sleep-less
+	spec:
+	  containers:
+	  - name: busybox
+		image: busybox
+		args:
+		- sleep
+		- "1000"
+	EOF
+
+	# Create a secret with several keys
+	cat <<EOF | kubectl apply -f -
+	apiVersion: v1
+	kind: Secret
+	metadata:
+	  name: mysecret
+	type: Opaque
+	data:
+	  password: $(echo -n "s33msi4" | base64 -w0)
+	  username: $(echo -n "jane" | base64 -w0)
+	EOF
+
+## Deleting Resources
+	kubectl delete -f ./pod.json                                              # Delete a pod using the type and name specified in pod.json
+	kubectl delete pod,service baz foo                                        # Delete pods and services with same names "baz" and "foo"
+	kubectl delete pods,services -l name=myLabel                              # Delete pods and services with label name=myLabel
+	kubectl delete pods,services -l name=myLabel --include-uninitialized      # Delete pods and services, including uninitialized ones, with label name=myLabel
+	kubectl -n my-ns delete po,svc --all                                      # Delete all pods and services, including uninitialized ones, in namespace my-ns,
+	# Delete all pods matching the awk pattern1 or pattern2
+	kubectl get pods  -n mynamespace --no-headers=true | awk '/pattern1|pattern2/{print $1}' | xargs  kubectl delete -n mynamespace pod
+
+
+
+## Formatting output
+	Output format								Description
+
+***
+
+	-o=custom-columns=<spec>					Print a table using a comma separated list of custom columns
+	-o=custom-columns-file=<filename>			Print a table using the custom columns template in the <filename> file
+	-o=json										Output a JSON formatted API object
+	-o=jsonpath=<template>						Print the fields defined in a jsonpath expression
+	-o=jsonpath-file=<filename>					Print the fields defined by the jsonpath expression in the <filename> file
+	-o=name										Print only the resource name and nothing else
+	-o=wide										Output in the plain-text format with any additional information, and for pods, the node name is included
+	-o=yaml										Output a YAML formatted API object
