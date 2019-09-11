@@ -8,11 +8,11 @@
 
 [Networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
 
-[Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
-
 [Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
 # Hands-On
+
+[Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
 
 [Pod](https://github.com/Deeks15/Kube/wiki/Pod)
 
