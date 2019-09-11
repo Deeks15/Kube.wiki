@@ -124,15 +124,18 @@ In the args section of the configuration file, you can see that the Container wi
 
 `kubectl apply -f https://k8s.io/examples/pods/resource/memory-request-limit-2.yaml --namespace=mem-example`
 
+
 * View detailed information about the Pod:
 
 `kubectl get pod memory-demo-2 --namespace=mem-example`
+
 
 * Get a more detailed view of the Container status:
 
 `kubectl get pod memory-demo-2 --output=yaml --namespace=mem-example`
 
 The output shows that the Container was killed because it is out of memory (OOM):
+
 
 * View detailed information about the Pod history:
 
@@ -144,6 +147,7 @@ The output shows that the Container is killed, restarted, killed again, restarte
 `kubectl describe nodes`
 
 The output includes a record of the Container being killed because of an out-of-memory condition:
+
 
 * Delete your Pod:
 
@@ -193,4 +197,22 @@ The output shows that the Pod status is PENDING. That is, the Pod is not schedul
 `kubectl describe pod memory-demo-3 --namespace=mem-example`
 
 The output shows that the Container cannot be scheduled because of insufficient memory on the Nodes
+
+Delete your Pod:
+
+`kubectl delete pod memory-demo-3 --namespace=mem-example`
+
+***
+
+### Clean up
+
+`kubectl delete namespace mem-example`
+
+### If you do not specify a memory limit
+
+If you do not specify a memory limit for a Container, one of the following situations applies:
+
+* The Container has no upper bound on the amount of memory it uses. The Container could use all of the memory available on the Node where it is running which in turn could invoke the OOM Killer. Further, in case of an OOM Kill, a container with no resource limits will have a greater chance of being killed.
+
+* The Container is running in a namespace that has a default memory limit, and the Container is automatically assigned the default limit. Cluster administrators can use a LimitRange to specify a default value for the memory limit.
 
