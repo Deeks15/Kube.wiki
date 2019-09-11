@@ -14,8 +14,6 @@ A Pod represents processes running on your Cluster, it encapsulates -
 
 ***
 
-***
-
 _**Pods in a Kubernetes cluster can be used in two main ways**_
 
 * **Pods that run a single container**. 
