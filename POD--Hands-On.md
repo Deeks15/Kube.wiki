@@ -110,21 +110,21 @@ Delete your Pod:
 In the args section of the configuration file, you can see that the Container will attempt to allocate 250 MiB of memory, which is well above the 100 MiB limit
 
 
-Create the Pod:
+* Create the Pod:
 
 `kubectl apply -f https://k8s.io/examples/pods/resource/memory-request-limit-2.yaml --namespace=mem-example`
 
-View detailed information about the Pod:
+* View detailed information about the Pod:
 
 `kubectl get pod memory-demo-2 --namespace=mem-example`
 
-Get a more detailed view of the Container status:
+* Get a more detailed view of the Container status:
 
 `kubectl get pod memory-demo-2 --output=yaml --namespace=mem-example`
 
 The output shows that the Container was killed because it is out of memory (OOM):
 
-View detailed information about the Pod history:
+* View detailed information about the Pod history:
 
 `kubectl describe pod memory-demo-2 --namespace=mem-example`
 
@@ -135,6 +135,6 @@ The output shows that the Container is killed, restarted, killed again, restarte
 
 The output includes a record of the Container being killed because of an out-of-memory condition:
 
-Delete your Pod:
+* Delete your Pod:
 
 `kubectl delete pod memory-demo-2 --namespace=mem-example`
