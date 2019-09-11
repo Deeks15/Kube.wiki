@@ -2,7 +2,9 @@
 
 Create and run a particular image, possibly replicated.
 
-[run command](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#run)
+`kubectl run <name of pod> --image=<name of the image from registry>`
+
+[run command docs](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#run)
 
 ***
 
