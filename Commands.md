@@ -1,4 +1,8 @@
-## Interacting with Nodes and Cluster
+## Kubectl commands
+
+![](https://github.com/Deeks15/Kube/blob/master/images/kubectl.png)
+
+## Interacting with nodes and cluster
 	kubectl cordon my-node                                                # Mark my-node as unschedulable
 	kubectl drain my-node                                                 # Drain my-node in preparation for maintenance
 	kubectl uncordon my-node                                              # Mark my-node as schedulable
