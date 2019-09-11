@@ -19,29 +19,12 @@ _**Pods in a Kubernetes cluster can be used in two main ways**_
 
 The “one-container-per-Pod” model is the most common Kubernetes use case; in this case, you can think of a Pod as a wrapper around a single container, and Kubernetes manages the Pods rather than the containers directly.
 
-_**Exercise**_
-
-	apiVersion: v1
-	kind: Pod
-	metadata:
-	  name: myapp-pod
-	  labels:
-		app: myapp
-	spec:
-	  containers:
-	  - name: myapp-container
-		image: busybox
-		command: ['sh', '-c', 'echo Hello Kubernetes! && sleep 3600']
-
 * **Pods that run multiple containers that need to work together**.
 
 A Pod might encapsulate an application composed of multiple co-located containers that are tightly coupled and need to share resources. These co-located containers might form a single cohesive unit of service–one container serving files from a shared volume to the public, while a separate “sidecar” container refreshes or updates those files. The Pod wraps these containers and storage resources together as a single manageable entity. 
 
 ![](https://github.com/Deeks15/Kube/blob/master/images/Pod1.png)
 
-
-_**Exercise**_
-***
 
 ***
 
@@ -53,6 +36,8 @@ A Pod’s status field is a PodStatus object, which has a phase field.
 
 
 ### Container probes
+
+[Probe Animation](https://video.twimg.com/tweet_video/DhsBnTVUcAAbjDM.mp4)
 
 A Probe is a diagnostic performed periodically by the kubelet on a Container. To perform a diagnostic, the kubelet calls a Handler implemented by the Container. There are three types of handlers:
 
