@@ -1,4 +1,6 @@
-# kubectl run
+# Pod creation
+
+## Imperative style
 
 Create and run a particular image, possibly replicated.
 
@@ -27,7 +29,7 @@ Create and run a particular image, possibly replicated.
 	kubectl run -i -t busybox --image=busybox --restart=Never
 
 
-### Using yaml file
+## Declarative style
 
 	apiVersion: v1
 	kind: Pod
