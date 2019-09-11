@@ -86,3 +86,53 @@ kubectl top to fetch the metrics for the pod: (first enable addons wth  `minikub
 Delete your Pod:
 
 `kubectl delete pod memory-demo --namespace=mem-example`
+
+
+### Exceed a Container’s memory limit
+
+    apiVersion: v1
+    kind: Pod
+    metadata:
+        name: memory-demo-2
+        namespace: mem-example
+    spec:
+        containers:
+        - name: memory-demo-2-ctr
+          image: polinux/stress
+          resources:
+              requests:
+              memory: "50Mi"
+          limits:
+              memory: "100Mi"
+        command: ["stress"]
+        args: ["--vm", "1", "--vm-bytes", "250M", "--vm-hang", "1"]
+
+In the args section of the configuration file, you can see that the Container will attempt to allocate 250 MiB of memory, which is well above the 100 MiB limit
+
+
+Create the Pod:
+
+`kubectl apply -f https://k8s.io/examples/pods/resource/memory-request-limit-2.yaml --namespace=mem-example`
+
+View detailed information about the Pod:
+
+`kubectl get pod memory-demo-2 --namespace=mem-example`
+
+Get a more detailed view of the Container status:
+
+`kubectl get pod memory-demo-2 --output=yaml --namespace=mem-example`
+
+The output shows that the Container was killed because it is out of memory (OOM):
+
+View detailed information about the Pod history:
+
+`kubectl describe pod memory-demo-2 --namespace=mem-example`
+
+
+`kubectl describe nodes`
+
+The output includes a record of the Container being killed because of an out-of-memory condition:
+
+Delete your Pod:
+
+`kubectl delete pod memory-demo-2 --namespace=mem-example`
