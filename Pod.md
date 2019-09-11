@@ -48,9 +48,7 @@ Indicates whether the Container is ready to service requests. If the readiness p
 Indicates whether the Container is running. If the liveness probe fails, the kubelet kills the Container, and the Container is subjected to its restart policy. If a Container does not provide a liveness probe, the default state is **Success**.
 
 
-To perform a diagnostic, the kubelet calls a Handler implemented by the Container. 
-
-There are three types of handlers:
+**To perform a diagnostic, the kubelet calls a handler implemented by the container. There are three types of handlers:**
 
 * **ExecAction**: Executes a specified command inside the Container. The diagnostic is considered successful if the command exits with a status code of 0.
 
