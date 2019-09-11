@@ -2,12 +2,18 @@
 
 [What is kubernetes](https://github.com/Deeks15/Kube/wiki/What-is-Kubernetes)
 
-[Kubernetes architecture](https://github.com/Deeks15/Kube/wiki/Kubernetes-Architecture)
+[Installation](https://github.com/Deeks15/Kube/wiki/Installation)
 
-[Kubernetes networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
+[Architecture](https://github.com/Deeks15/Kube/wiki/Kubernetes-Architecture)
 
-[Namespaces](https://github.com/Deeks15/Kube/wiki/Namespaces)
+[Networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
 
-[Kubernetes Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
+[Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
 
-[Kubernetes Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
+[Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
+
+***
+# Workshop
+
+[Pod](https://github.com/Deeks15/Kube/wiki/Pod)
+
