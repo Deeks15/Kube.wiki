@@ -36,4 +36,6 @@ which means that if a container just uses **service-name**, it will resolve to t
 
 ***
 
-# [Hands-On](https://github.com/Deeks15/Kube/wiki/Namespace-Hands-On)
+Create a namespace so that the resources you create in this exercise are isolated from the rest of your cluster.
+
+`kubectl create namespace default-mem-example`
