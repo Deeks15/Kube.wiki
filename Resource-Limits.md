@@ -386,3 +386,145 @@ The maximum and minimum memory constraints imposed on a namespace by a LimitRang
 
 
 ***
+
+
+## Configure Minimum and Maximum CPU Constraints for a Namespace
+
+Create a namespace so that the resources you create in this exercise are isolated from the rest of your cluster.
+
+`kubectl create namespace constraints-cpu-example`
+
+
+### Create a LimitRange and a Pod
+
+	apiVersion: v1
+	kind: LimitRange
+	metadata:
+	  name: cpu-min-max-demo-lr
+	spec:
+	  limits:
+	  - max:
+		  cpu: "800m"
+		min:
+		  cpu: "200m"
+		type: Container
+
+**Create**
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/cpu-constraints.yaml --namespace=constraints-cpu-example`
+
+**View**
+
+`kubectl get limitrange cpu-min-max-demo-lr --output=yaml --namespace=constraints-cpu-example`
+
+**_Now whenever a Container is created in the constraints-cpu-example namespace, Kubernetes performs these steps:_**
+
+* **_If the Container does not specify its own CPU request and limit, assign the default CPU request and limit to the Container._**
+* **_Verify that the Container specifies a CPU request that is greater than or equal to 200 millicpu_**
+* **_Verify that the Container specifies a CPU limit that is less than or equal to 800 millicpu._**
+
+
+### **_Scenario 1_** : Container manifest specifies a CPU request of 500 millicpu and a CPU limit of 800 millicpu.
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: constraints-cpu-demo
+	spec:
+	  containers:
+	  - name: constraints-cpu-demo-ctr
+		image: nginx
+		resources:
+		  limits:
+			cpu: "800m"
+		  requests:
+			cpu: "500m"
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/cpu-constraints-pod.yaml --namespace=constraints-cpu-example`
+
+_View Details_
+
+`kubectl get pod constraints-cpu-demo --output=yaml --namespace=constraints-cpu-example`
+
+_Delete Pod_
+
+`kubectl delete pod constraints-cpu-demo --namespace=constraints-cpu-example`
+
+
+### **_Scenario 2_** : Attempt to create a Pod that exceeds the maximum CPU constraint
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: constraints-cpu-demo-2
+	spec:
+	  containers:
+	  - name: constraints-cpu-demo-2-ctr
+		image: nginx
+		resources:
+		  limits:
+			cpu: "1.5"
+		  requests:
+			cpu: "500m"
+
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/cpu-constraints-pod-2.yaml --namespace=constraints-cpu-example`
+
+
+### **_Scenario 3_** : Attempt to create a Pod that does not meet the minimum CPU request
+
+		apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: constraints-cpu-demo-4
+	spec:
+	  containers:
+	  - name: constraints-cpu-demo-4-ctr
+		image: nginx
+		resources:
+		  limits:
+			cpu: "800m"
+		  requests:
+			cpu: "100m"
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/cpu-constraints-pod-3.yaml --namespace=constraints-cpu-example`
+
+
+### **_Scenario 4_** : Create a Pod that does not specify any CPU request or limit
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: constraints-cpu-demo-4
+	spec:
+	  containers:
+	  - name: constraints-cpu-demo-4-ctr
+		image: vish/stress
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/cpu-constraints-pod-4.yaml --namespace=constraints-cpu-example`
+
+_Create_
+
+`kubectl get pod constraints-cpu-demo-4 --namespace=constraints-cpu-example --output=yaml`
+
+_Delete_
+
+`kubectl delete pod constraints-cpu-demo-4 --namespace=constraints-cpu-example`
+
+
+
+**_Important_**
+
+The maximum and minimum CPU constraints imposed on a namespace by a LimitRange are enforced only when a Pod is created or updated. If you change the LimitRange, it does not affect Pods that were created previously
+
+
+
+***
