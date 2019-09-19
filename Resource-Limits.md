@@ -8,8 +8,6 @@
 * Configure a Pod Quota for a Namespace
 
 
-
-
 ## Configure Default Memory Requests and Limits for a Namespace
 
 Create a namespace so that the resources you create in this exercise are isolated from the rest of your cluster.
@@ -40,7 +38,7 @@ Create a namespace so that the resources you create in this exercise are isolate
 **_Now if a Container is created in the default-mem-example namespace, and the Container does not specify its own values for memory request and memory limit, the Container is given a default memory request of 256 MiB and a default memory limit of 512 MiB._**
 
 
-* **_Scenario 1_** : The Container does not specify a memory request and limit
+### **_Scenario 1_** : The Container does not specify a memory request and limit
 
 	apiVersion: v1
 	kind: Pod
@@ -52,14 +50,79 @@ Create a namespace so that the resources you create in this exercise are isolate
 		image: nginx
 
 
-* Create
+_Create_
 
 `kubectl apply -f https://k8s.io/examples/admin/resource/memory-defaults-pod.yaml --namespace=default-mem-example`
 
-**View Details**
+_View Details_
 
 `kubectl get pod default-mem-demo --output=yaml --namespace=default-mem-example`
 
-* Delete Pod
+_Delete Pod_
 
-kubectl delete pod default-mem-demo --namespace=default-mem-example
+`kubectl delete pod default-mem-demo --namespace=default-mem-example`
+
+
+### **_Scenario 2_** : Specify Container’s limit, but not its request
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: default-mem-demo-2
+	spec:
+	  containers:
+	  - name: default-mem-demo-2-ctr
+		image: nginx
+		resources:
+		  limits:
+			memory: "1Gi"
+
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/memory-defaults-pod-2.yaml --namespace=default-mem-example`
+
+_View Details_
+
+`kubectl get pod default-mem-demo-2 --output=yaml --namespace=default-mem-example`
+
+_Delete Pod_
+
+`kubectl delete pod default-mem-demo-2 --namespace=default-mem-example`
+
+### **_Scenario 3_** : Specify a container’s request, but not its limit
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: default-mem-demo-3
+	spec:
+	  containers:
+	  - name: default-mem-demo-3-ctr
+		image: nginx
+		resources:
+		  requests:
+			memory: "128Mi"
+
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/memory-defaults-pod-3.yaml --namespace=default-mem-example`
+
+_View Details_
+
+`kubectl get pod default-mem-demo-3 --output=yaml --namespace=default-mem-example`
+
+_Delete Pod_
+
+`kubectl delete pod default-mem-demo-3 --namespace=default-mem-example`
+
+
+**_Important_**
+
+If your namespace has a resource quota, it is helpful to have a default value in place for memory limit. Here are two of the restrictions that a resource quota imposes on a namespace:
+
+* Every Container that runs in the namespace must have its own memory limit.
+* The total amount of memory used by all Containers in the namespace must not exceed a specified limit.
+
+If a Container does not specify its own memory limit, it is given the default limit, and then it can be allowed to run in a namespace that is restricted by a quota
