@@ -26,6 +26,24 @@ _Limit Range is a policy to constrain resource by Pod or Container in a namespac
             type: Container
 
 
+**_Max & Min_**
+
+_The maximum and minimum memory constraints imposed on a namespace by a LimitRange are enforced only when a Pod is created or updated. If you change the LimitRange, it does not affect Pods that were created previously._
+
+
+	apiVersion: v1
+	kind: LimitRange
+	metadata:
+	  name: mem-min-max-demo-lr
+	spec:
+	  limits:
+	  - max:
+		  memory: 1Gi
+		min:
+		  memory: 500Mi
+		type: Container
+
+
 **_CPU_**
 
 	apiVersion: v1
@@ -38,6 +56,23 @@ _Limit Range is a policy to constrain resource by Pod or Container in a namespac
 		  cpu: 1
 		defaultRequest:
 		  cpu: 0.5
+		type: Container
+
+
+**_Max & Min_**
+
+_The maximum and minimum CPU constraints imposed on a namespace by a LimitRange are enforced only when a Pod is created or updated. If you change the LimitRange, it does not affect Pods that were created previously_
+
+	apiVersion: v1
+	kind: LimitRange
+	metadata:
+	  name: cpu-min-max-demo-lr
+	spec:
+	  limits:
+	  - max:
+		  cpu: "800m"
+		min:
+		  cpu: "200m"
 		type: Container
 
 Create the LimitRange in the default-mem-example namespace
