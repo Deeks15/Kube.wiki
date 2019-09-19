@@ -138,7 +138,7 @@ Create a namespace so that the resources you create in this exercise are isolate
 
 ### Create a LimitRange and a Pod
 
-	apiVersion: v1
+        apiVersion: v1
 	kind: LimitRange
 	metadata:
 	  name: cpu-limit-range
@@ -154,7 +154,7 @@ Create a namespace so that the resources you create in this exercise are isolate
 
 `kubectl apply -f https://k8s.io/examples/admin/resource/cpu-defaults.yaml --namespace=default-cpu-example`
 
-**_Now if a Container is created in the default-cpu-example namespace, and the Container does not specify its own values for CPU request and CPU limit, the Container is given a default CPU request of 0.5 and a default CPU limit of 1._**
+**Now if a Container is created in the default-cpu-example namespace, and the Container does not specify its own values for CPU request and CPU limit, the Container is given a default CPU request of 0.5 and a default CPU limit of 1._**
 
 ### **_Scenario 1_** : The Container does not specify a cpu request and limit
 
@@ -245,3 +245,145 @@ If your namespace has a resource quota, it is helpful to have a default value in
 * The total amount of CPU used by all Containers in the namespace must not exceed a specified limit.
 
 If a Container does not specify its own CPU limit, it is given the default limit, and then it can be allowed to run in a namespace that is restricted by a quota
+
+
+***
+
+## Configure Minimum and Maximum Memory Constraints for a Namespace
+
+Create a namespace so that the resources you create in this exercise are isolated from the rest of your cluster.
+
+`kubectl create namespace constraints-mem-example`
+
+
+### Create a LimitRange and a Pod
+
+	apiVersion: v1
+	kind: LimitRange
+	metadata:
+	  name: mem-min-max-demo-lr
+	spec:
+	  limits:
+	  - max:
+		  memory: 1Gi
+		min:
+		  memory: 500Mi
+		type: Container
+
+**Create**
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/memory-constraints.yaml --namespace=constraints-mem-example`
+
+
+**_Now whenever a Container is created in the constraints-mem-example namespace, Kubernetes performs these steps:_**
+
+If the Container does not specify its own memory request and limit, assign the default memory request and limit to the Container._**
+
+1. **_Verify that the Container has a memory request that is greater than or equal to 500 MiB._**
+1. **_Verify that the Container has a memory limit that is less than or equal to 1 GiB._**
+
+
+### **_Scenario 1_** : The Container manifest specifies a memory request of 600 MiB and a memory limit of 800 MiB
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: constraints-mem-demo
+	spec:
+	  containers:
+	  - name: constraints-mem-demo-ctr
+		image: nginx
+		resources:
+		  limits:
+			memory: "800Mi"
+		  requests:
+			memory: "600Mi"
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/memory-constraints-pod.yaml --namespace=constraints-mem-example`
+
+_View Details_
+
+`kubectl get pod constraints-mem-demo --output=yaml --namespace=constraints-mem-example`
+
+_Delete Pod_
+
+`kubectl delete pod constraints-mem-demo --namespace=constraints-mem-example`
+
+
+### **_Scenario 2_** : Attempt to create a Pod that exceeds the maximum memory constraint
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: constraints-mem-demo-2
+	spec:
+	  containers:
+	  - name: constraints-mem-demo-2-ctr
+		image: nginx
+		resources:
+		  limits:
+			memory: "1.5Gi"
+		  requests:
+			memory: "800Mi"
+
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/memory-constraints-pod-2.yaml --namespace=constraints-mem-example`
+
+
+### **_Scenario 3_** : Attempt to create a Pod that does not meet the minimum memory request
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: constraints-mem-demo-2
+	spec:
+	  containers:
+	  - name: constraints-mem-demo-2-ctr
+		image: nginx
+		resources:
+		  limits:
+			memory: "1.5Gi"
+		  requests:
+			memory: "800Mi"
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/memory-constraints-pod-3.yaml --namespace=constraints-mem-example`
+
+
+### **_Scenario 4_** : Create a Pod that does not specify any memory request or limit
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: constraints-mem-demo-4
+	spec:
+	  containers:
+	  - name: constraints-mem-demo-4-ctr
+		image: nginx
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/memory-constraints-pod-4.yaml --namespace=constraints-mem-example`
+
+_Create_
+
+`kubectl get pod constraints-mem-demo-4 --namespace=constraints-mem-example --output=yaml`
+
+_Delete_
+
+`kubectl delete pod constraints-mem-demo-4 --namespace=constraints-mem-example`
+
+
+
+**_Important_**
+
+The maximum and minimum memory constraints imposed on a namespace by a LimitRange are enforced only when a Pod is created or updated. If you change the LimitRange, it does not affect Pods that were created previously
+
+
+
+***
