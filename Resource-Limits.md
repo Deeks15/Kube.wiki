@@ -277,10 +277,9 @@ Create a namespace so that the resources you create in this exercise are isolate
 
 **_Now whenever a Container is created in the constraints-mem-example namespace, Kubernetes performs these steps:_**
 
-If the Container does not specify its own memory request and limit, assign the default memory request and limit to the Container._**
-
-1. **_Verify that the Container has a memory request that is greater than or equal to 500 MiB._**
-1. **_Verify that the Container has a memory limit that is less than or equal to 1 GiB._**
+* **_If the Container does not specify its own memory request and limit, assign the default memory request and limit to the Container._**
+* **_Verify that the Container has a memory request that is greater than or equal to 500 MiB._**
+* **_Verify that the Container has a memory limit that is less than or equal to 1 GiB._**
 
 
 ### **_Scenario 1_** : The Container manifest specifies a memory request of 600 MiB and a memory limit of 800 MiB
