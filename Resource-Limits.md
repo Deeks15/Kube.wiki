@@ -177,4 +177,71 @@ _View Details_
 
 _Delete Pod_
 
-`kubectl delete pod default-cpu-demo --namespace=default-mem-example`
+`kubectl delete pod default-cpu-demo --namespace=default-cpu-example`
+
+
+
+### **_Scenario 2_** : Specify Container’s limit, but not its request
+
+		apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: default-cpu-demo-2
+	spec:
+	  containers:
+	  - name: default-cpu-demo-2-ctr
+		image: nginx
+		resources:
+		  limits:
+			cpu: "1"
+
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/cpu-defaults-pod-2.yaml --namespace=default-cpu-example`
+
+_View Details_
+
+`kubectl get pod default-cpu-demo-2 --output=yaml --namespace=default-cpu-example`
+
+_Delete Pod_
+
+`kubectl delete pod default-cpu-demo-2 --namespace=default-cpu-example`
+
+
+### **_Scenario 3_** : Specify a container’s request, but not its limit
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: default-cpu-demo-3
+	spec:
+	  containers:
+	  - name: default-cpu-demo-3-ctr
+		image: nginx
+		resources:
+		  requests:
+			cpu: "0.75"
+
+
+_Create_
+
+`kubectl apply -f https://k8s.io/examples/admin/resource/cpu-defaults-pod-3.yaml --namespace=default-cpu-example`
+
+_View Details_
+
+`kubectl get pod default-cpu-demo-3 --output=yaml --namespace=default-cpu-example`
+
+_Delete Pod_
+
+`kubectl delete pod default-cpu-demo-3 --namespace=default-cpu-example`
+
+
+**_Important_**
+
+If your namespace has a resource quota, it is helpful to have a default value in place for CPU limit. Here are two of the restrictions that a resource quota imposes on a namespace:
+
+* Every Container that runs in the namespace must have its own CPU limit.
+* The total amount of CPU used by all Containers in the namespace must not exceed a specified limit.
+
+If a Container does not specify its own CPU limit, it is given the default limit, and then it can be allowed to run in a namespace that is restricted by a quota
