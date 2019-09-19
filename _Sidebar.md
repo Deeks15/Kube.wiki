@@ -16,4 +16,6 @@
 
 [Pod](https://github.com/Deeks15/Kube/wiki/Pod)
 
+[Resource Limits](https://github.com/Deeks15/Kube/wiki/Resource-Limits)
+
 # Case Study
