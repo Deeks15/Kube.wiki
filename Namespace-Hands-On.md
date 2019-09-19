@@ -1,8 +1,15 @@
-### Create a namespace
+## Configure Default Memory Requests and Limits for a Namespace
+* How to configure default memory requests and limits for a namespace. 
+* If a Container is created in a namespace that has a default memory limit, and the Container does not specify its own memory limit, then the Container is assigned the default memory limit. 
+
+
+_**Create a namespace so that the resources you create in this exercise are isolated from the rest of your cluster.**_
 
 `kubectl create namespace default-mem-example`
 
-### Create a LimitRange and a Pod
+**_Create a LimitRange and a Pod_**
+
+_Limit Range is a policy to constrain resource by Pod or Container in a namespace._
 
 	apiVersion: v1
 	kind: LimitRange
@@ -10,11 +17,11 @@
 	  name: mem-limit-range
 	spec:
 	  limits:
-	  - default:
-		  memory: 512Mi
-		defaultRequest:
-		  memory: 256Mi
-		type: Container
+          - default:
+                memory: 512Mi
+            defaultRequest:
+                memory: 256Mi
+            type: Container
 
 
 Create the LimitRange in the default-mem-example namespace
@@ -22,18 +29,18 @@ Create the LimitRange in the default-mem-example namespace
 `kubectl apply -f https://k8s.io/examples/admin/resource/memory-defaults.yaml --namespace=default-mem-example`
 
 
-_Now if a Container is created in the default-mem-example namespace, and the Container does not specify its own values for memory request and memory limit, the Container is given a default memory request of 256 MiB and a default memory limit of 512 MiB._
+**_Now if a Container is created in the default-mem-example namespace, and the Container does not specify its own values for memory request and memory limit, the Container is given a default memory request of 256 MiB and a default memory limit of 512 MiB._**
 
 ### Example
 
-	apiVersion: v1
-	kind: Pod
-	metadata:
-	  name: default-mem-demo
-	spec:
-	  containers:
-	  - name: default-mem-demo-ctr
-		image: nginx
+        apiVersion: v1
+        kind: Pod
+        metadata:
+            name: default-mem-demo
+        spec:
+            containers:
+            - name: default-mem-demo-ctr
+              image: nginx
 
 
 Create the Pod.
@@ -50,7 +57,7 @@ kubectl delete pod default-mem-demo --namespace=default-mem-example
 
 
 
-### What if you specify a Container’s limit, but not its request?
+## What if you specify a Container’s limit, but not its request?
 
 	apiVersion: v1
 	kind: Pod
@@ -72,7 +79,9 @@ View detailed information about the Pod:
 
 kubectl get pod default-mem-demo-2 --output=yaml --namespace=default-mem-example
 
+Delete your Pod:
 
+kubectl delete pod default-mem-demo-2 --namespace=default-mem-example
 
 ### What if you specify a Container’s request, but not its limit?
 
@@ -97,6 +106,10 @@ View the Pod’s specification:
 
 `kubectl get pod default-mem-demo-3 --output=yaml --namespace=default-mem-example`
 
+
+Delete your Pod:
+
+kubectl delete pod default-mem-demo --namespace=default-mem-example
 
 ***
 
