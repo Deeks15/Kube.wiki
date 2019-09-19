@@ -1,4 +1,4 @@
-## Configure Default Memory Requests and Limits for a Namespace
+## Configure "Default" Memory Requests and Limits for a Namespace
 * How to configure default memory requests and limits for a namespace. 
 * If a Container is created in a namespace that has a default memory limit, and the Container does not specify its own memory limit, then the Container is assigned the default memory limit. 
 
@@ -10,6 +10,8 @@ _**Create a namespace so that the resources you create in this exercise are isol
 **_Create a LimitRange and a Pod_**
 
 _Limit Range is a policy to constrain resource by Pod or Container in a namespace._
+
+**_Memory_**
 
 	apiVersion: v1
 	kind: LimitRange
@@ -24,6 +26,20 @@ _Limit Range is a policy to constrain resource by Pod or Container in a namespac
             type: Container
 
 
+**_CPU_**
+
+	apiVersion: v1
+	kind: LimitRange
+	metadata:
+	  name: cpu-limit-range
+	spec:
+	  limits:
+	  - default:
+		  cpu: 1
+		defaultRequest:
+		  cpu: 0.5
+		type: Container
+
 Create the LimitRange in the default-mem-example namespace
 
 `kubectl apply -f https://k8s.io/examples/admin/resource/memory-defaults.yaml --namespace=default-mem-example`
@@ -31,7 +47,7 @@ Create the LimitRange in the default-mem-example namespace
 
 **_Now if a Container is created in the default-mem-example namespace, and the Container does not specify its own values for memory request and memory limit, the Container is given a default memory request of 256 MiB and a default memory limit of 512 MiB._**
 
-### Example
+**_Example_**
 
         apiVersion: v1
         kind: Pod
@@ -109,9 +125,12 @@ View the Pod’s specification:
 
 Delete your Pod:
 
-kubectl delete pod default-mem-demo --namespace=default-mem-example
+kubectl delete pod default-mem-demo-3 --namespace=default-mem-example
 
 ***
+
+**_Important_**
+
 
 If your namespace has a resource quota, it is helpful to have a default value in place for memory limit. Here are two of the restrictions that a resource quota imposes on a namespace:
 
