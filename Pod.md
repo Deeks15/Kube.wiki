@@ -43,9 +43,14 @@ _**Specialized containers that run before app containers in a Pod. Init containe
 
 Init containers are exactly like regular containers, except:
 
+* Init containers have separate images from app containers
+* Init containers can contain utilities or custom code for setup that are not present in an app image
+* Init containers can securely run utilities that would make an app container image less secure.
 * Which are run before the app containers are started
 * Init containers always run to completion.
 * Each init container must complete successfully before the next one starts.
+* A Pod cannot be Ready until all init containers have succeeded.
+* If the Pod restarts, or is restarted, all init containers must execute again.
 
 _**If a Pod’s init container fails, Kubernetes repeatedly restarts the Pod until the init container succeeds. However, if the Pod has a restartPolicy of Never, Kubernetes does not restart the Pod.**_
 
@@ -58,6 +63,30 @@ _**Differences with regular containers**_
 * If you specify multiple init containers for a Pod, Kubelet runs each init container sequentially. Each init container must succeed before the next can run. When all of the init containers have run to completion, Kubelet initializes the application containers for the Pod and runs them as usual
 
 
+_**Examples**_
+
+This example defines a simple Pod that has two init containers. The first waits for myservice, and the second waits for mydb. Once both init containers complete, the Pod runs the app container from its spec section.
+
+
+
+	apiVersion: v1
+	kind: Pod
+	metadata:
+	  name: myapp-pod
+	  labels:
+		app: myapp
+	spec:
+	  containers:
+	  - name: myapp-container
+		image: busybox:1.28
+		command: ['sh', '-c', 'echo The app is running! && sleep 3600']
+	  initContainers:
+	  - name: init-myservice
+		image: busybox:1.28
+		command: ['sh', '-c', 'until nslookup myservice; do echo waiting for myservice; sleep 2; done;']
+	  - name: init-mydb
+		image: busybox:1.28
+		command: ['sh', '-c', 'until nslookup mydb; do echo waiting for mydb; sleep 2; done;']
 
 
 
