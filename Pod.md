@@ -29,11 +29,37 @@ A Pod might encapsulate an application composed of multiple co-located container
 
 ***
 
-### Pod phase
+### Pod Lifecycle
 
 A Pod’s status field is a PodStatus object, which has a phase field.
 
 ![](https://github.com/Deeks15/Kube/blob/master/images/PodPhases.png)
+
+
+### Init Containers
+
+_**Specialized containers that run before app containers in a Pod. Init containers can contain utilities or setup scripts not present in an app image**_
+
+
+Init containers are exactly like regular containers, except:
+
+* Which are run before the app containers are started
+* Init containers always run to completion.
+* Each init container must complete successfully before the next one starts.
+
+_**If a Pod’s init container fails, Kubernetes repeatedly restarts the Pod until the init container succeeds. However, if the Pod has a restartPolicy of Never, Kubernetes does not restart the Pod.**_
+
+To specify an init container for a Pod, add the initContainers field into the Pod specification, as an array of objects of type Container, alongside the app containers array.
+
+_**Differences with regular containers**_
+
+* Init containers support all the fields and features of app containers, including resource limits, volumes, and security settings. However, the resource requests and limits for an init container are handled differently
+* Also, init containers do not support readiness probes because they must run to completion before the Pod can be ready.
+* If you specify multiple init containers for a Pod, Kubelet runs each init container sequentially. Each init container must succeed before the next can run. When all of the init containers have run to completion, Kubelet initializes the application containers for the Pod and runs them as usual
+
+
+
+
 
 
 ### [Container health checks/probs](https://video.twimg.com/tweet_video/DhsBnTVUcAAbjDM.mp4)
