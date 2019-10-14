@@ -8,12 +8,16 @@
 
 [Networking](https://github.com/Deeks15/Kube/wiki/Kubernetes-Networking)
 
-[Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
-
 [Objects](https://github.com/Deeks15/Kube/wiki/Kubernetes-Objects)
 
+# Hands-On
 
-# Workshop
+[Namespaces](https://github.com/Deeks15/Kube/wiki/Kubernetes-Namespaces)
+
+[Container](https://github.com/Deeks15/Kube/wiki/Container)
 
 [Pod](https://github.com/Deeks15/Kube/wiki/Pod)
 
+[Resource Limits](https://github.com/Deeks15/Kube/wiki/Resource-Limits)
+
+# Case Study
