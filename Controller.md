@@ -176,3 +176,31 @@ Create the Deployment
 Get the deployment
 
 `kubectl get deployments`
+
+
+***
+
+### StatefulSets
+
+
+StatefulSet is the workload API object used to manage stateful applications.
+
+Manages the deployment and scaling of a set of Pods, and **provides guarantees** about the **ordering and uniqueness** of these Pods.
+
+Like a Deployment, a StatefulSet manages Pods that are based on an identical container spec. Unlike a Deployment, a **StatefulSet maintains a sticky identity for each of their Pods**. **These pods are created from the same spec, but are not interchangeable: each has a persistent identifier that it maintains across any rescheduling**
+
+**Common usage patterns**
+
+* Stable, unique network identifiers.
+* Stable, persistent storage. 
+* Ordered, graceful deployment and scaling.
+* Ordered, automated rolling updates.
+
+
+_**Components**_
+
+* A Headless Service, named nginx, is used to control the network domain.
+* The StatefulSet, named web, has a Spec that indicates that 3 replicas of the nginx container will be launched in unique Pods.
+* The volumeClaimTemplates will provide stable storage using PersistentVolumes provisioned by a PersistentVolume Provisioner.
+
+
