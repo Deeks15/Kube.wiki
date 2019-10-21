@@ -120,7 +120,7 @@ Check the pods
 
 
 
-_**ReplicaSet is the next-generation ReplicationController that supports the new set-based label selector rather equity-based selectors . It’s mainly used by Deployment as a mechanism to orchestrate pod creation, deletion and updates. **_
+_**ReplicaSet is the next-generation ReplicationController that supports the new set-based label selector rather equity-based selectors . It’s mainly used by Deployment as a mechanism to orchestrate pod creation, deletion and updates.**_
 
 _**Note that we recommend using Deployments instead of directly using Replica Sets, unless you require custom update orchestration or don’t require updates at all.**_
 
