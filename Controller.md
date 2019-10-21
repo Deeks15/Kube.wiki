@@ -6,8 +6,8 @@
 
 _**Different types of controllers**_
 
-* **Replica Set**
 * **Replication Controller**
+* **Replica Set**
 * **Deployments**
 * **StatefulSet**
 * **DameonSet**
@@ -15,14 +15,67 @@ _**Different types of controllers**_
 
 ***
 
+### Replication Controller
+
+The Replication Controller is the original form of replication in Kubernetes.  It’s being replaced by Replica Sets, but it’s still in wide use, so it’s worth understanding what it is and how it works.
+
+A ReplicationController ensures that a specified number of pod replicas are running at any one time. In other words, a ReplicationController makes sure that a pod or a homogeneous set of pods is always up and available.
+
+
+	apiVersion: v1
+	kind: ReplicationController
+	metadata:
+	  name: nginx
+	spec:
+	  replicas: 3
+	  selector:
+		app: nginx
+	  template:
+		metadata:
+		  name: nginx
+		  labels:
+			app: nginx
+		spec:
+		  containers:
+		  - name: nginx
+			image: nginx
+			ports:
+			- containerPort: 80
+
+
+Create the defined Replication Controller
+
+`kubectl apply -f https://k8s.io/examples/controllers/replication.yaml`
+
+Describe the replication controller
+
+`kubectl describe replicationcontrollers/nginx`
+
+
+**Common usage patterns**
+
+* Rescheduling
+* Scaling
+* Rolling updates
+* Multiple release tracks
+* Using ReplicationControllers with Services
+
+
+
+***
+
 ### Replica Set
 
-A ReplicaSet is defined with fields, including a selector that specifies how to identify Pods it can acquire, a number of replicas indicating how many Pods it should be maintaining, and a pod template specifying the data of new Pods it should create to meet the number of replicas criteria.
+A ReplicaSet’s purpose is to maintain a stable set of replica Pods running at any given time. As such, it is often used to guarantee the availability of a specified number of identical Pods.
+
+A ReplicaSet is defined with fields, 
+
+* Selector that specifies how to identify Pods it can acquire, 
+* A number of replicas indicating how many Pods it should be maintaining, and 
+* A pod template specifying the data of new Pods it should create to meet the number of replicas criteria.
 
 
 _A ReplicaSet ensures that a specified number of pod replicas are running at any given time. However, a Deployment is a higher-level concept that manages ReplicaSets and provides declarative updates to Pods along with a lot of other useful features. Therefore, we recommend using Deployments instead of directly using ReplicaSets, unless you require custom update orchestration or don’t require updates at all._
-
-__This actually means that you may never need to manipulate ReplicaSet objects: use a Deployment instead, and define your application in the spec section.__
 
 
 	apiVersion: apps/v1
@@ -64,3 +117,10 @@ Describe the replica set
 Check the pods
 
 `kubectl get Pods`
+
+
+
+_**ReplicaSet is the next-generation ReplicationController that supports the new set-based label selector rather equity-based selectors . It’s mainly used by Deployment as a mechanism to orchestrate pod creation, deletion and updates. **_
+
+_**Note that we recommend using Deployments instead of directly using Replica Sets, unless you require custom update orchestration or don’t require updates at all.**_
+
