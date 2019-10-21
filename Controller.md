@@ -1,8 +1,8 @@
 ### What is Controller
 
-* **Controllers are control loops that watch the state of your cluster, then make or request changes where needed.**
-* **Each controller tries to move the current cluster state closer to the desired state.**
-* **Kubernetes, a controller will send messages to the API server that have useful side effects.**
+* Controllers are control loops that watch the state of your cluster, then make or request changes where needed.
+* Each controller tries to move the current cluster state closer to the desired state.
+* Kubernetes, a controller will send messages to the API server that have useful side effects.
 
 _**Different types of controllers**_
 
@@ -22,7 +22,7 @@ A ReplicaSet is defined with fields, including a selector that specifies how to 
 
 _A ReplicaSet ensures that a specified number of pod replicas are running at any given time. However, a Deployment is a higher-level concept that manages ReplicaSets and provides declarative updates to Pods along with a lot of other useful features. Therefore, we recommend using Deployments instead of directly using ReplicaSets, unless you require custom update orchestration or don’t require updates at all._
 
-_This actually means that you may never need to manipulate ReplicaSet objects: use a Deployment instead, and define your application in the spec section._
+__This actually means that you may never need to manipulate ReplicaSet objects: use a Deployment instead, and define your application in the spec section.__
 
 
 	apiVersion: apps/v1
