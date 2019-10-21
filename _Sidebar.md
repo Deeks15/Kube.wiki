@@ -20,4 +20,6 @@
 
 [Resource Limits](https://github.com/Deeks15/Kube/wiki/Resource-Limits)
 
+[Controller](https://github.com/Deeks15/Kube/wiki/Controller)
+
 # Case Study
