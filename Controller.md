@@ -124,3 +124,55 @@ _**ReplicaSet is the next-generation ReplicationController that supports the new
 
 _**Note that we recommend using Deployments instead of directly using Replica Sets, unless you require custom update orchestration or don’t require updates at all.**_
 
+
+
+***
+
+### Deployments
+
+A Deployment provides declarative updates for Pods and ReplicaSets.
+
+You describe a desired state in a Deployment, and the Deployment Controller changes the actual state to the desired state at a controlled rate. You can define Deployments to create new ReplicaSets, or to remove existing Deployments and adopt all their resources with new Deployments.
+
+
+**Common usage patterns**
+
+* Create a Deployment to rollout a ReplicaSet
+* Declare the new state of the Pods 
+* Rollback to an earlier Deployment revision 
+* Scale up the Deployment to facilitate more load
+* Pause the Deployment 
+* Use the status of the Deployment 
+* Clean up older ReplicaSets
+
+
+	apiVersion: apps/v1
+	kind: Deployment
+	metadata:
+	  name: nginx-deployment
+	  labels:
+		app: nginx
+	spec:
+	  replicas: 3
+	  selector:
+		matchLabels:
+		  app: nginx
+	  template:
+		metadata:
+		  labels:
+			app: nginx
+		spec:
+		  containers:
+		  - name: nginx
+			image: nginx:1.7.9
+			ports:
+			- containerPort: 80
+
+
+Create the Deployment
+
+`kubectl apply -f https://k8s.io/examples/controllers/nginx-deployment.yaml`
+
+Get the deployment
+
+`kubectl get deployments`
